@@ -15,12 +15,14 @@ namespace project2.Controllers
             
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var employees = _db.Employees.Include(e => e.Department)
+            var employees = await _db.Employees.Include(e => e.Department)
                                          .Where(e => e.IsActive == true).
-                                         ToList();
-            return View();
+                                         ToListAsync();
+            return View(employees);
         }
+
+
     }
 }

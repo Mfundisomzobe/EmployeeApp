@@ -1,0 +1,33 @@
+﻿@model IEnumerable<project2.Models.Employee>
+
+    @{
+        ViewData["Title"]= "Index";
+    }
+
+    <h2 class="text-black"> This is aa Empoyee list</h2>
+
+    <table class="table table-striped">
+
+        <thead>
+
+        <tr>
+        <th>Employee Name</th>
+        <th>Employee Age</th>
+        <th>Deprtment Name</th>
+    </tr>
+        
+        </thead>
+        <tbody>
+           
+            @foreach(var employee in Model)
+            {
+            <tr>
+                <td>@employee.EmployeeName</td>
+                <td>@employee.Age</td>
+                <td>@employee.Department.DepartmentName</td>
+            </tr>
+            }
+        
+        </tbody>
+
+    </table>
