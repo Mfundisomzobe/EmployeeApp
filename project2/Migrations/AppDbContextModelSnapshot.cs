@@ -45,13 +45,13 @@ namespace project2.Migrations
                         {
                             DepartmentId = 1,
                             DepartmentName = "Information Technology",
-                            IsActive = false
+                            IsActive = true
                         },
                         new
                         {
                             DepartmentId = 2,
                             DepartmentName = "Human Resource",
-                            IsActive = false
+                            IsActive = true
                         });
                 });
 

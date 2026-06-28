@@ -1,0 +1,26 @@
+﻿@model IEnumerable<project2.Models.Department>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="text-black"> This is the Department List</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Department Name</th>
+            <th>Status</th>
+        </tr>
+        
+    </thead>
+    <tbody>
+        @foreach (var department in Model)
+        {
+            <tr>
+                <td>@department.DepartmentName</td>
+                
+            </tr>
+        }
+    </tbody>
+</table>

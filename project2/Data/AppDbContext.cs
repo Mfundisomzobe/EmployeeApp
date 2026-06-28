@@ -20,12 +20,14 @@ namespace project2.Data
                 new Department
                 {
                     DepartmentId = 1,
-                    DepartmentName = "Information Technology"
+                    DepartmentName = "Information Technology",
+                    IsActive = true
                 },
                  new Department
                  {
                      DepartmentId = 2,
-                     DepartmentName = "Human Resource"
+                     DepartmentName = "Human Resource",
+                     IsActive = true
                  }
 
 
