@@ -36,20 +36,23 @@ namespace project2.Controllers
 
 
         //Post: Create
+        [HttpPost]
         public async Task<IActionResult> Create(Employee obj)
         {
             try
             {
-                _db.Add(obj);
-                await _db.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+               
+                    _db.Add(obj);
+                    await _db.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                
             }
             catch (DbUpdateException)
             {
                 ModelState.AddModelError("", "Unable to save changes");
             }
             ViewBag.DepartmentList= new SelectList(_db.Departments.ToList(),
-                                                   "DepartmentID","DepartmentName",
+                                                   "DepartmentId","DepartmentName",
                                                    obj.DepartmentId);
             return View(obj);
         }
@@ -67,12 +70,13 @@ namespace project2.Controllers
                 return NotFound();
 
             ViewBag.DepartmentList = new SelectList(_db.Departments.ToList(),
-                                                  "DepartmentID", "DepartmentName",
+                                                  "DepartmentId", "DepartmentName",
                                                 employeeFromDb.DepartmentId);
 
             return View(employeeFromDb);
         }
-                //Post:Edit
+        //Post:Edit
+        [HttpPost]
          public async Task<IActionResult> Edit(int?id,Employee obj)
         {
             if(id != obj.EmployeeId)
@@ -92,7 +96,7 @@ namespace project2.Controllers
                     throw;
             }
             ViewBag.DepartmentList = new SelectList(_db.Departments.ToList(),
-                                      "DepartmentID", "DepartmentName",
+                                      "DepartmentId", "DepartmentName",
                                     obj.DepartmentId);
 
             return View(obj);
@@ -114,6 +118,7 @@ namespace project2.Controllers
 
         }
         //Post: Hard Delete
+        [HttpPost]
         public async Task<IActionResult> HardDelete(int id)
         {
             var employee = await _db.Employees.FindAsync(id);
@@ -125,6 +130,7 @@ namespace project2.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpPost]
         public async Task<IActionResult> SoftDelete(int id)
         {
             var employee = await _db.Employees.FindAsync(id);
